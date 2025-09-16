@@ -1,0 +1,19 @@
+-- PROCESS TO CLEAR DATES HDLA
+SELECT * FROM Vacunas;
+DELETE FROM Vacunas WHERE IdVacuna IN (1, 2, 3, 4, 5);
+DELETE FROM Vacunas;
+
+
+-- PROCESS TO IDENTIFY WHERE IS UNIDA
+SELECT name AS ForeignKeyName, parent_object_id AS TableID, OBJECT_NAME(parent_object_id) AS TableName
+FROM sys.foreign_keys
+WHERE referenced_object_id = OBJECT_ID('AQUI SE PONE LA TABLA');
+
+
+-- PARA ASIGNAR IDS MANUALMENTE SIN QUE SQL LOS GENERE
+SET IDENTITY_INSERT Mascotas ON;
+SET IDENTITY_INSERT Mascotas OFF;
+
+
+
+
